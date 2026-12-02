@@ -35,9 +35,13 @@ export const getBySeriesId = query({
     const userId = await getAuthUserId(ctx)
     if (!userId) return []
 
+    const series = await ctx.db.get(args.seriesId)
+    if (!series || series.userId !== userId) return []
+
     return await ctx.db
       .query("brainstormBriefs")
       .withIndex("by_series", (q) => q.eq("seriesId", args.seriesId))
+      .filter((q) => q.eq(q.field("userId"), userId))
       .collect()
   },
 })

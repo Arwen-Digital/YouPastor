@@ -14,6 +14,11 @@ const MODEL_ENV_BY_ROLE = {
 
 type ModelRole = keyof typeof MODEL_ENV_BY_ROLE
 
+// The researcher model is the expensive one; only the research handoffs may use it.
+const RESEARCHER_OPERATIONS: ReadonlySet<string> = new Set(["sermon_research", "sermon_brainstorm"])
+const MAX_OUTPUT_TOKENS = 16_000
+const MAX_INPUT_CHARS = 400_000
+
 function resolveModelFromEnv(role: ModelRole): string {
   const envKeys = MODEL_ENV_BY_ROLE[role]
   for (const key of envKeys) {
@@ -163,9 +168,18 @@ export const chat = action({
   },
   handler: async (ctx, args) => {
     try {
-      if (!(args.operation in AI_OPERATION_CREDITS)) {
+      if (!Object.prototype.hasOwnProperty.call(AI_OPERATION_CREDITS, args.operation)) {
         throw new Error(`Unknown AI operation: ${args.operation}`)
       }
+      if (args.modelRole === "researcher" && !RESEARCHER_OPERATIONS.has(args.operation)) {
+        throw new Error(`Operation '${args.operation}' cannot use the researcher model`)
+      }
+      const inputChars = args.messages.reduce((sum, m) => sum + m.content.length, 0)
+      if (inputChars > MAX_INPUT_CHARS) {
+        throw new Error("Conversation is too long. Please start a new conversation.")
+      }
+      const requestedTokens = Number.isFinite(args.maxTokens) ? Math.floor(args.maxTokens!) : MAX_OUTPUT_TOKENS
+      const maxTokens = Math.min(Math.max(1, requestedTokens), MAX_OUTPUT_TOKENS)
 
       const operation = args.operation as AIOperation
       const creditsToCharge = AI_OPERATION_CREDITS[operation]
@@ -194,7 +208,7 @@ export const chat = action({
           model: resolvedModel,
           messages: args.messages,
           temperature: args.temperature ?? 0.7,
-          max_tokens: args.maxTokens,
+          max_tokens: maxTokens,
         }),
       })
 

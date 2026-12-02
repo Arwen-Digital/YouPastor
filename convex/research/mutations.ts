@@ -14,6 +14,11 @@ export const create = mutation({
     const userId = await getAuthUserId(ctx)
     if (!userId) throw new Error("Not authenticated")
 
+    if (args.seriesId) {
+      const series = await ctx.db.get(args.seriesId)
+      if (!series || series.userId !== userId) throw new Error("Series not found")
+    }
+
     const now = Date.now()
     const noteId = await ctx.db.insert("researchNotes", {
       userId,
@@ -47,6 +52,11 @@ export const update = mutation({
     const existing = await ctx.db.get(noteId)
     if (!existing || existing.userId !== userId) {
       throw new Error("Research note not found or not authorized")
+    }
+
+    if (args.seriesId) {
+      const series = await ctx.db.get(args.seriesId)
+      if (!series || series.userId !== userId) throw new Error("Series not found")
     }
 
     await ctx.db.patch(noteId, {

@@ -1,7 +1,7 @@
-import { mutation } from "../_generated/server"
+import { internalMutation } from "../_generated/server"
 import { v } from "convex/values"
 
-export const upsert = mutation({
+export const upsert = internalMutation({
   args: {
     slug: v.string(),
     name: v.string(),
@@ -41,7 +41,7 @@ export const upsert = mutation({
   },
 })
 
-export const upsertReference = mutation({
+export const upsertReference = internalMutation({
   args: {
     skillSlug: v.string(),
     name: v.string(),

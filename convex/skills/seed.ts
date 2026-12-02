@@ -1,7 +1,7 @@
-import { mutation } from "../_generated/server"
+import { internalMutation } from "../_generated/server"
 import { v } from "convex/values"
 
-export const seedAll = mutation({
+export const seedAll = internalMutation({
   args: {
     skillsData: v.array(
       v.object({

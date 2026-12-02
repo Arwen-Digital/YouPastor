@@ -1,4 +1,4 @@
-import { query } from "../_generated/server"
+import { internalQuery, query } from "../_generated/server"
 import { getAuthUserId } from "@convex-dev/auth/server"
 
 export const getMe = query({
@@ -43,7 +43,7 @@ export const getBrevoContact = query({
   },
 })
 
-export const listAll = query({
+export const listAll = internalQuery({
   args: {},
   handler: async (ctx) => {
     const users = await ctx.db.query("users").take(100)

@@ -14,6 +14,11 @@ export const create = mutation({
     const userId = await getAuthUserId(ctx)
     if (!userId) throw new Error("Not authenticated")
 
+    if (args.seriesId) {
+      const series = await ctx.db.get(args.seriesId)
+      if (!series || series.userId !== userId) throw new Error("Series not found")
+    }
+
     const now = Date.now()
     const id = await ctx.db.insert("brainstormBriefs", {
       userId,
@@ -47,6 +52,11 @@ export const update = mutation({
     const existing = await ctx.db.get(briefId)
     if (!existing || existing.userId !== userId) {
       throw new Error("Brief not found or not authorized")
+    }
+
+    if (args.seriesId) {
+      const series = await ctx.db.get(args.seriesId)
+      if (!series || series.userId !== userId) throw new Error("Series not found")
     }
 
     await ctx.db.patch(briefId, {

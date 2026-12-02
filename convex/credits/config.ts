@@ -16,7 +16,7 @@ export const AI_OPERATION_CREDITS = {
   church_letter: 6,
   meeting_agenda: 5,
   midweek_devotional: 6,
-  save_extraction: 0,
+  save_extraction: 1,
 } as const
 
 export type AIOperation = keyof typeof AI_OPERATION_CREDITS
