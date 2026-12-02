@@ -1,17 +1,5 @@
 [
   {
-    "version": "0.1.47",
-    "date": "2026-12-02",
-    "title": "PDF exports and saved Sermon Assist sessions",
-    "changes": [
-      "Export Series Planner plans as PDF.",
-      "Export blog posts as PDF.",
-      "Sermon Assist conversations are now saved and restored when you return to a sermon.",
-      "Saving AI-generated content to the Notebook now uses 1 credit.",
-      "Security and reliability improvements."
-    ]
-  },
-  {
     "version": "0.1.46",
     "date": "2026-07-25",
     "title": "Release version display fix",
