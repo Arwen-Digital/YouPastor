@@ -16,7 +16,7 @@ jobs:
     strategy:
       matrix:
         os:
-          - macos-latest
+          - macos-15
           - windows-latest
 
     steps:
@@ -33,7 +33,7 @@ jobs:
         run: npm ci
 
       - name: Build macOS signed + notarized installers
-        if: matrix.os == 'macos-latest'
+        if: matrix.os == 'macos-15'
         env:
           VITE_CONVEX_URL: https://uncommon-dodo-93.convex.cloud
           VITE_CONVEX_SITE_URL: https://uncommon-dodo-93.convex.site
